@@ -1,0 +1,19 @@
+{
+    "name": "clone/module-bestshop-sample-data",
+    "description": "Demo categories, products, reviews and CMS links for previewing the BestShop theme",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "proprietary",
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0",
+        "clone/module-bestshop": "*",
+        "magento/framework": "*",
+        "magento/module-catalog": "*",
+        "magento/module-cms": "*",
+        "magento/module-review": "*"
+    },
+    "autoload": {
+        "files": ["registration.php"],
+        "psr-4": {"Clone\\BestshopSampleData\\": ""}
+    }
+}

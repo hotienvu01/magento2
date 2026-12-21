@@ -1,0 +1,148 @@
+<?php
+/**
+ * BestShop clone — site header.
+ *
+ * Children (see Magento_Theme/layout/default.xml):
+ *   logo, minicart, language            native blocks moved in
+ *   main_menu                           CMS block "bestshop-main-menu"
+ *   vertical_menu_fallback              CMS block "bestshop-vertical-menu" (used when the store has no categories)
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Clone\Bestshop\ViewModel\Navigation|null $nav
+ */
+$nav = $block->getData('navigation');
+$isHome = (bool)$block->getData('is_home');
+$tree = $nav ? $nav->getCategoryTree() : [];
+$language = trim((string)$block->getChildHtml('language'));
+$visibleTop = 9;
+$userSvg = '<svg class="hm-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+    . '<circle cx="18" cy="11" r="7.5"/><path d="M3 34c0-7.7 6.7-13 15-13s15 5.3 15 13H3z" stroke-linejoin="round"/></svg>';
+?>
+<div class="bs-header">
+    <div class="header-top">
+        <div class="container ht-inner">
+            <div class="ht-left">
+                <span class="ht-welcome" data-bs-welcome><?= $escaper->escapeHtml(__('Default welcome msg!')) ?></span>
+                <span class="ht-email"><i class="fa fa-envelope" aria-hidden="true"></i><?= $escaper->escapeHtml(__('Email: %1', 'Design@domain.com')) ?></span>
+                <span class="ht-phone"><i class="fa fa-phone" aria-hidden="true"></i><?= $escaper->escapeHtml(__('Hotline: %1', '(888) 4344 6000 - (888) 1338 8193')) ?></span>
+            </div>
+            <div class="ht-right">
+                <?php if ($language !== ''): ?>
+                    <div class="bs-language"><?= /* @noEscape */ $language ?></div>
+                <?php else: ?>
+                    <span class="bs-dropdown-toggle bs-language-static">
+                        <img src="<?= $escaper->escapeUrl($block->getViewFileUrl('images/flags/flag_default.png')) ?>" alt="" width="16" height="16">
+                        <?= $escaper->escapeHtml(__('English')) ?>
+                    </span>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+
+    <div class="header-middle">
+        <div class="container hm-inner">
+            <div class="logo-wrap"><?= $block->getChildHtml('logo') ?></div>
+            <nav class="main-nav" aria-label="<?= $escaper->escapeHtmlAttr(__('Main')) ?>">
+                <?= $block->getChildHtml('main_menu') ?>
+            </nav>
+            <div class="hm-right">
+                <div class="hm-account" data-bs-account>
+                    <?= /* @noEscape */ $userSvg ?>
+                    <div class="hm-text">
+                        <span class="hm-hello" data-bs-hello><?= $escaper->escapeHtml(__('Hello Guest!')) ?></span>
+                        <span class="hm-links" data-bs-account-links>
+                            <a href="<?= $escaper->escapeUrl($block->getUrl('customer/account/login')) ?>"><?= $escaper->escapeHtml(__('Login')) ?></a>
+                            /
+                            <a href="<?= $escaper->escapeUrl($block->getUrl('customer/account/create')) ?>"><?= $escaper->escapeHtml(__('Register')) ?></a>
+                        </span>
+                        <span class="hm-links" data-bs-account-logged hidden>
+                            <a href="<?= $escaper->escapeUrl($block->getUrl('customer/account')) ?>"><?= $escaper->escapeHtml(__('My Account')) ?></a>
+                            /
+                            <a href="<?= $escaper->escapeUrl($block->getUrl('customer/account/logout')) ?>"><?= $escaper->escapeHtml(__('Logout')) ?></a>
+                        </span>
+                    </div>
+                </div>
+                <div class="hm-cart"><?= $block->getChildHtml('minicart') ?></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="header-bottom">
+        <div class="container hb-inner">
+            <div class="vmenu<?= $isHome ? ' vmenu-home' : '' ?>">
+                <button type="button" class="vmenu-title" aria-expanded="<?= $isHome ? 'true' : 'false' ?>">
+                    <i class="fa fa-bars" aria-hidden="true"></i> <?= $escaper->escapeHtml(__('All Categories')) ?>
+                    <span class="vmenu-caret"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                </button>
+                <div class="vmenu-content">
+                    <?php if ($tree): ?>
+                        <ul class="vmenu-list">
+                            <?php foreach ($tree as $i => $cat): ?>
+                                <?php $hasSub = !empty($cat['children']); ?>
+                                <li class="<?= $hasSub ? 'has-sub' : '' ?><?= $i >= $visibleTop ? ' vmenu-extra' : '' ?>">
+                                    <a href="<?= $escaper->escapeUrl($cat['url']) ?>"><?= $escaper->escapeHtml($cat['name']) ?>
+                                        <?php if ($hasSub): ?><i class="fa fa-angle-right" aria-hidden="true"></i><?php endif; ?>
+                                    </a>
+                                    <?php if ($hasSub): ?>
+                                        <div class="vmenu-sub">
+                                            <div class="mega-grid">
+                                                <?php foreach ($cat['children'] as $child): ?>
+                                                    <div class="mega-col">
+                                                        <h4><a href="<?= $escaper->escapeUrl($child['url']) ?>"><?= $escaper->escapeHtml($child['name']) ?></a></h4>
+                                                        <?php if (!empty($child['children'])): ?>
+                                                            <ul>
+                                                                <?php foreach ($child['children'] as $leaf): ?>
+                                                                    <li><a href="<?= $escaper->escapeUrl($leaf['url']) ?>"><?= $escaper->escapeHtml($leaf['name']) ?></a></li>
+                                                                <?php endforeach; ?>
+                                                            </ul>
+                                                        <?php endif; ?>
+                                                    </div>
+                                                <?php endforeach; ?>
+                                            </div>
+                                        </div>
+                                    <?php endif; ?>
+                                </li>
+                            <?php endforeach; ?>
+                            <?php if (count($tree) > $visibleTop): ?>
+                                <li class="vmenu-more">
+                                    <a href="#" data-open="<?= $escaper->escapeHtmlAttr(__('More Categories')) ?>" data-close="<?= $escaper->escapeHtmlAttr(__('Close Categories')) ?>">
+                                        <span class="vmenu-more-label"><?= $escaper->escapeHtml(__('More Categories')) ?></span>
+                                        <i class="fa fa-plus-square-o" aria-hidden="true"></i>
+                                    </a>
+                                </li>
+                            <?php endif; ?>
+                        </ul>
+                    <?php else: ?>
+                        <?= $block->getChildHtml('vertical_menu_fallback') ?>
+                    <?php endif; ?>
+                </div>
+            </div>
+
+            <button type="button" class="mobile-toggle" aria-label="<?= $escaper->escapeHtmlAttr(__('Open menu')) ?>">
+                <i class="fa fa-bars" aria-hidden="true"></i>
+            </button>
+
+            <form class="bs-search" action="<?= $escaper->escapeUrl($block->getUrl('catalogsearch/result')) ?>" method="get" role="search">
+                <label class="sr-only" for="bs-search-q"><?= $escaper->escapeHtml(__('Search')) ?></label>
+                <input id="bs-search-q" type="text" name="q" maxlength="128" required
+                       value="<?= $escaper->escapeHtmlAttr((string)$block->getRequest()->getParam('q')) ?>"
+                       placeholder="<?= $escaper->escapeHtmlAttr(__('Enter keywords to search...')) ?>" autocomplete="off">
+                <div class="search-cat">
+                    <select name="cat" aria-label="<?= $escaper->escapeHtmlAttr(__('Category')) ?>">
+                        <option value=""><?= $escaper->escapeHtml(__('All Categories')) ?></option>
+                        <?php foreach ($tree as $cat): ?>
+                            <option value="<?= (int)$cat['id'] ?>"<?= (string)$block->getRequest()->getParam('cat') === (string)$cat['id'] ? ' selected' : '' ?>><?= $escaper->escapeHtml($cat['name']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <button type="submit" title="<?= $escaper->escapeHtmlAttr(__('Search')) ?>">
+                    <span><?= $escaper->escapeHtml(__('Search')) ?></span><i class="fa fa-search" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+<script type="text/x-magento-init">
+    {"*": {"js/bestshop": {}}}
+</script>

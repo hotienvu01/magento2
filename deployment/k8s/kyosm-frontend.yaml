@@ -7,6 +7,12 @@ metadata:
     app: kyosm-ec-web
 spec:
   replicas: 1
+  # var/ and generated/ live on a ReadWriteOnce volume shared by every pod of this
+  # Deployment. Stop the old pod before the new one starts, so the old code cannot
+  # write caches or generated classes after the init container below has cleared them.
+  strategy:
+    type: Recreate
+    rollingUpdate: null  # drop the server-defaulted RollingUpdate settings on kubectl apply
   selector:
     matchLabels:
       app: kyosm-ec-web
@@ -17,21 +23,55 @@ spec:
     spec:
       securityContext:
         fsGroup: 33
+      initContainers:
+        # A new image can bring new modules, plugins or templates. Remove what the previous
+        # release left on the volume: generated classes, merged config/layout caches,
+        # full-page cache and pre-processed view files. Magento rebuilds them on demand.
+        - name: clear-cache
+          image: 192.168.1.10:30004/kyosm-ec-web:latest  # the pipeline pins this to the build tag
+          command:
+            - sh
+            - -c
+            - >-
+              rm -rf /pvc/generated/code/* /pvc/generated/metadata/*
+              /pvc/var/cache/* /pvc/var/page_cache/* /pvc/var/view_preprocessed/*
+              && chown -R 33:33 /pvc/generated /pvc/var /pvc/media
+          volumeMounts:
+            - name: magento-storage
+              mountPath: /pvc
       containers:
         - name: kyosm-container
-          image: 192.168.1.10:30004/kyosm-ec-web:latest  # replace with ${IMAGE_PATH}:${IMAGE_TAG} in pipeline
+          image: 192.168.1.10:30004/kyosm-ec-web:latest  # the pipeline pins this to the build tag
           ports:
             - containerPort: 80
+          readinessProbe:
+            # checks the DB connection and cache backends; returns 500 when they fail
+            httpGet:
+              path: /health_check.php
+              port: 80
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 10
+            failureThreshold: 6
+          livenessProbe:
+            # only restart when Apache stops answering, not when the DB is briefly away
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 60
+            periodSeconds: 20
+            failureThreshold: 6
           env:
             - name: MAGENTO_RUN_MODE
               value: "production"
           resources:
+            # Small reservation (the live pod had been trimmed to 25m/128Mi), with room to burst
+            # for reindexing, static file generation and the sample-data installer.
             requests:
-              cpu: "2"           # request 2 CPU cores
-              memory: "2Gi"      # request 2 GiB RAM
+              cpu: "250m"
+              memory: "512Mi"
             limits:
-              cpu: "2"           # optionally cap at 2 cores (or higher if you want burst)
-              memory: "4Gi"      # cap at 4 GiB RAM
+              cpu: "2"
+              memory: "2Gi"
           volumeMounts:
             - name: magento-storage
               mountPath: /var/www/html/var # Magento's temporary and cache files (e.g., logs, session data, and other application-specific caches)

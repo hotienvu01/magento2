@@ -1,0 +1,27 @@
+<?php
+/**
+ * BestShop clone — compact product list (Latest / Best Sellers / Most Viewed columns).
+ *
+ * @var \Magento\CatalogWidget\Block\Product\ProductsList $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$collection = $block->getProductCollection();
+if (!$collection || !$collection->getSize()) {
+    return;
+}
+$imageId = 'category_page_grid';
+?>
+<?php foreach ($collection->getItems() as $item): ?>
+    <?php $url = $block->getProductUrl($item); $name = (string)$item->getName(); ?>
+    <div class="list-item">
+        <a class="list-image" href="<?= $escaper->escapeUrl($url) ?>">
+            <img src="<?= $escaper->escapeUrl($block->getImage($item, $imageId)->getImageUrl()) ?>"
+                 alt="<?= $escaper->escapeHtmlAttr($name) ?>" width="80" height="80" loading="lazy">
+        </a>
+        <div class="list-info">
+            <h3 class="product-name"><a href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml($name) ?></a></h3>
+            <?= $block->getReviewsSummaryHtml($item, \Magento\Catalog\Block\Product\ReviewRendererInterface::SHORT_VIEW, true) ?>
+            <?= $block->getProductPriceHtml($item, 'widget-new-list') ?>
+        </div>
+    </div>
+<?php endforeach; ?>

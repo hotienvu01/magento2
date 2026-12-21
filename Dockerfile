@@ -153,7 +153,13 @@ RUN echo "memory_limit = 4G" >> /usr/local/etc/php/conf.d/99-custom.ini
 RUN echo "ServerName localhost" >> /etc/apache2/apache2.conf
 
 # Magento Setup Install Command (Run this after the dependencies are copied)
-RUN bin/magento setup:install \
+# Elasticsearch is scaled to zero by KEDA when idle and setup:install checks the connection,
+# so wake it first (in the same RUN, so it cannot fall asleep again in between).
+RUN for i in $(seq 1 30); do \
+      code=$(curl -s -o /dev/null -w "%{http_code}" -m 10 http://192.168.1.10:30015/ || true); \
+      echo "Elasticsearch HTTP $code"; [ "$code" = "200" ] && break; sleep 10; \
+    done \
+ && bin/magento setup:install \
     --base-url=http://192.168.1.10:32767/ \
     --db-host=192.168.1.10:32594 \
     --db-name=kyosm \
@@ -170,16 +176,20 @@ RUN bin/magento setup:install \
     --use-rewrites=1 \
     --search-engine=elasticsearch8 \
     --elasticsearch-host=192.168.1.10 \
-    --elasticsearch-port=30015 
+    --elasticsearch-port=30015 \
+    --backend-frontname=cms_admin \
+    --no-interaction
 
-# RUN bin/magento config:set web/admin/url http://192.168.1.10:32767/admin
-RUN bin/magento module:enable Magento_Backend
-RUN bin/magento setup:config:set --backend-frontname="cms_admin"
+# Pre-build static assets for the storefront theme (Clone/bestshop) and the admin,
+# so the first visitors do not wait for LESS compilation. Other themes/locales are
+# still generated on demand by pub/static.php.
+RUN bin/magento setup:static-content:deploy -f en_US \
+      --area=frontend --area=adminhtml \
+      --theme=Clone/bestshop --theme=Magento/backend \
+ && bin/magento info:adminuri
 
-RUN bin/magento cache:flush
-
-# Display admin url, please run kubectl exec -it kyosm-ec-web-6887f9c7c4-xt6cs -n customer-service -- bash
-RUN bin/magento info:adminuri
+# Files created by setup:install / static deploy above belong to root: hand them to Apache.
+RUN chown -R www-data:www-data app/etc pub/static var generated
 
 EXPOSE 80
 CMD ["apache2-foreground"]

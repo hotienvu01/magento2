@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- BestShop clone — home page: full-width content, open category menu, newsletter popup. -->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="bestshop.header">
+            <arguments>
+                <argument name="is_home" xsi:type="boolean">true</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceBlock name="page.main.title" remove="true"/>
+        <referenceContainer name="before.body.end">
+            <block class="Magento\Framework\View\Element\Template" name="bestshop.newsletter.popup"
+                   template="Magento_Theme::html/bestshop/newsletter-popup.phtml"/>
+        </referenceContainer>
+    </body>
+</page>
