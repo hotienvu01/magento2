@@ -1,5 +1,9 @@
 // Customer Web (Magento 2) - build the image with Kaniko, push it to Nexus and roll it out to k8s.
-// Jenkins job: "kyosm" (Pipeline script from SCM, branch master, script path Jenkinsfile).
+// Jenkins job: "kyosm". The job holds a copy of this file as its inline pipeline script.
+// Do not switch the job to "Pipeline script from SCM": Jenkins would then fetch this
+// (very large) repository on the controller to read the file, and the controller's
+// 1Gi memory limit gets the git process OOM-killed. Here the clone runs on the build agent.
+// After changing this file, paste it into the job (Configure -> Pipeline -> Script).
 pipeline {
     options {
         timeout(time: 120, unit: 'MINUTES')
@@ -87,7 +91,13 @@ pipeline {
         stage('Checkout') {
             steps {
                 container('jenkins') {
-                    checkout scm
+                    // shallow clone on the agent: only the files of the latest master commit
+                    checkout([
+                        $class: 'GitSCM',
+                        branches: [[name: '*/master']],
+                        extensions: [[$class: 'CloneOption', shallow: true, depth: 1, noTags: true, timeout: 30]],
+                        userRemoteConfigs: [[url: 'https://github.com/hotienvu01/magento2', credentialsId: 'git-cred']]
+                    ])
                     sh '''
                         echo "Commit: $(git rev-parse --short HEAD)"
                         cp -r "$WORKSPACE"/. /workspace/kyosm/
