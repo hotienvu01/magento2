@@ -1,0 +1,109 @@
+<?php
+/**
+ * BestShop clone — site footer.
+ *
+ * @var \Magento\Theme\Block\Html\Footer $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$newsletterUrl = $block->getUrl('newsletter/subscriber/new', ['_secure' => $block->getRequest()->isSecure()]);
+$serviceLinks = [
+    [__('About Store'), $block->getUrl('about-us')],
+    [__('New Collection'), $block->getUrl('catalogsearch/advanced')],
+    [__('Contact Us'), $block->getUrl('contact')],
+    [__('Latest News'), '#'],
+    [__('Our Sitemap'), $block->getUrl('catalog/seo_sitemap/category')],
+];
+$infoLinks = [
+    [__('About Store'), $block->getUrl('about-us')],
+    [__('Privacy Policy'), $block->getUrl('privacy-policy-cookie-restriction-mode')],
+    [__('Contact Us'), $block->getUrl('contact')],
+    [__('Search Terms'), $block->getUrl('search/term/popular')],
+    [__('Advanced Search'), $block->getUrl('catalogsearch/advanced')],
+];
+$socials = [
+    ['Facebook', 'facebook'], ['Twitter', 'twitter'], ['Google+', 'google-plus'], ['Linkedin', 'linkedin'], ['Pinterest', 'pinterest'],
+];
+$keywords = [
+    'Mobiles' => ['Xiaomi Mi3', 'Digiflip Pro XT 712 Tablet', 'Mi 3 Phones'],
+    'Computer' => ['Moto E', 'Samsung Mobile', 'Micromax Mobile', 'Nokia Mobile', 'HTC Mobile', 'Sony Mobile', 'Apple Mobile', 'LG Mobile', 'Karbonn Mobile'],
+    'Camera' => ['Nikon Camera', 'Canon Camera', 'Sony Camera', 'Samsung Camera', 'Point shoot camera', 'Camera Lens', 'Camera Tripod', 'Camera Bag'],
+    'Laptops' => ['Apple Laptop', 'Acer Laptop', 'Samsung Laptop', 'Lenovo Laptop', 'Sony Laptop', 'Dell Laptop', 'Asus Laptop', 'Toshiba Laptop', 'LG Laptop', 'HP Laptop', 'Notebook'],
+    'TV & Audio' => ['Sony TV', 'Samsung TV', 'LG TV', 'Panasonic TV', 'Onida TV', 'Toshiba TV', 'Philips TV', 'Micromax TV', 'LED TV', 'LCD TV', 'Plasma TV', '3D TV', 'Smart TV'],
+    'Tablets' => ['Micromax Tablets', 'HCL Tablets', 'Samsung Tablets', 'Lenovo Tablets', 'Karbonn Tablets', 'Asus Tablets', 'Apple Tablets'],
+];
+$searchUrl = function ($q) use ($block) {
+    return $block->getUrl('catalogsearch/result', ['_query' => ['q' => $q]]);
+};
+?>
+<div class="bs-footer">
+    <div class="footer-top">
+        <div class="container ft-grid">
+            <div class="ft-col">
+                <h4><?= $escaper->escapeHtml(__('About Store')) ?></h4>
+                <ul class="contact-list">
+                    <li><i class="fa fa-home" aria-hidden="true"></i>No 40 Baria Sreet 133/2 NewYork City, NY, USD.</li>
+                    <li><i class="fa fa-envelope-o" aria-hidden="true"></i>Hidesign@Magentech.com</li>
+                    <li><i class="fa fa-phone" aria-hidden="true"></i>(800) 1234 8888 - (800) 1234 9999</li>
+                    <li><i class="fa fa-clock-o" aria-hidden="true"></i><?= $escaper->escapeHtml(__('Open Time: %1', '8:00AM - 6:00PM')) ?></li>
+                </ul>
+            </div>
+            <div class="ft-col">
+                <h4><?= $escaper->escapeHtml(__('Our Services')) ?></h4>
+                <ul class="ft-links">
+                    <?php foreach ($serviceLinks as [$label, $url]): ?>
+                        <li><a href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml($label) ?></a></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+            <div class="ft-col">
+                <h4><?= $escaper->escapeHtml(__('Information')) ?></h4>
+                <ul class="ft-links">
+                    <?php foreach ($infoLinks as [$label, $url]): ?>
+                        <li><a href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml($label) ?></a></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+            <div class="ft-col">
+                <h4><?= $escaper->escapeHtml(__('Sign Up For Newsletter')) ?></h4>
+                <p class="ft-newsletter-text"><?= $escaper->escapeHtml(__('Register your email for news and get special offers')) ?></p>
+                <form class="ft-newsletter" action="<?= $escaper->escapeUrl($newsletterUrl) ?>" method="post">
+                    <label class="sr-only" for="ft-newsletter-email"><?= $escaper->escapeHtml(__('Email')) ?></label>
+                    <input id="ft-newsletter-email" type="email" name="email" required
+                           placeholder="<?= $escaper->escapeHtmlAttr(__('Your email address')) ?>">
+                    <?= $block->getBlockHtml('formkey') ?>
+                    <button type="submit"><?= $escaper->escapeHtml(__('Subscribe')) ?></button>
+                </form>
+                <h4><?= $escaper->escapeHtml(__('Follow Socials')) ?></h4>
+                <ul class="socials">
+                    <?php foreach ($socials as [$name, $icon]): ?>
+                        <li><a href="#" title="<?= $escaper->escapeHtmlAttr($name) ?>" rel="noopener"><i class="fa fa-<?= $escaper->escapeHtmlAttr($icon) ?>" aria-hidden="true"></i><span class="sr-only"><?= $escaper->escapeHtml($name) ?></span></a></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-middle">
+        <div class="container">
+            <div class="label-link"><?= $escaper->escapeHtml(__('Most searched keywords:')) ?></div>
+            <ul class="keywords">
+                <?php foreach ($keywords as $group => $terms): ?>
+                    <li><span><?= $escaper->escapeHtml($group) ?>:</span>
+                        <?php foreach ($terms as $term): ?>
+                            <a href="<?= $escaper->escapeUrl($searchUrl($term)) ?>"><?= $escaper->escapeHtml($term) ?></a> |
+                        <?php endforeach; ?>
+                        <a href="<?= $escaper->escapeUrl($searchUrl($group)) ?>"><?= $escaper->escapeHtml(__('View all')) ?></a>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container fb-inner">
+            <address class="copyright"><?= $escaper->escapeHtml($block->getCopyright()) ?></address>
+            <div class="payment">
+                <img src="<?= $escaper->escapeUrl($block->getViewFileUrl('images/demo/payment-footer.png')) ?>"
+                     alt="<?= $escaper->escapeHtmlAttr(__('Payment methods')) ?>" width="370" height="32" loading="lazy">
+            </div>
+        </div>
+    </div>
+</div>

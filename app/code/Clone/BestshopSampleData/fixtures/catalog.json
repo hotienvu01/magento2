@@ -1,0 +1,105 @@
+{
+    "categories": [
+        {"name": "SmartPhones & Tablets", "key": "smartphones-tablets", "children": [
+            {"name": "Mobiles & Tablet", "key": "mobiles-tablet", "children": [
+                {"name": "Apple", "key": "apple"}, {"name": "Samsung", "key": "samsung"}, {"name": "LG", "key": "lg"},
+                {"name": "Nokia", "key": "nokia"}, {"name": "Sony", "key": "sony"}, {"name": "Zenphone", "key": "zenphone"}
+            ]},
+            {"name": "Computer", "key": "computer", "children": [
+                {"name": "All In One", "key": "all-in-one"}, {"name": "Office", "key": "office"}, {"name": "Keyboard", "key": "keyboard"},
+                {"name": "Ram & Chip", "key": "ram-chip"}, {"name": "Mouse", "key": "mouse"}, {"name": "Driver Card", "key": "driver-card"},
+                {"name": "Accessories", "key": "accessories"}
+            ]},
+            {"name": "Laptop", "key": "laptop", "children": [
+                {"name": "Dell", "key": "dell"}, {"name": "Samsung", "key": "samsung"}, {"name": "Sony Vaio", "key": "sony-vaio"},
+                {"name": "One Click", "key": "one-click"}, {"name": "Acer", "key": "acer"}, {"name": "HP", "key": "hp"},
+                {"name": "Accessories", "key": "accessories"}
+            ]},
+            {"name": "TV & Audio", "key": "tv-audio", "children": [
+                {"name": "Apple", "key": "apple"}, {"name": "Samsung", "key": "samsung"}, {"name": "LG", "key": "lg"},
+                {"name": "Nokia", "key": "nokia"}, {"name": "Sony", "key": "sony"}, {"name": "Zenphone", "key": "zenphone"}
+            ]}
+        ]},
+        {"name": "Computers", "key": "computers", "children": [
+            {"name": "Keyboards", "key": "keyboards"}, {"name": "Memory", "key": "memory"}, {"name": "Speakers", "key": "speakers"}
+        ]},
+        {"name": "Laptops", "key": "laptops", "children": [
+            {"name": "2-in-1 Laptops", "key": "2-in-1"}, {"name": "Laptop Accessories", "key": "laptop-accessories"}
+        ]},
+        {"name": "Electronics", "key": "electronics"},
+        {"name": "TV & Audio", "key": "tv-audio", "children": [
+            {"name": "Headphone", "key": "headphone", "children": [
+                {"name": "Beat Solo", "key": "beat-solo"}, {"name": "Sony", "key": "sony"}, {"name": "Samsung", "key": "samsung"},
+                {"name": "Ferrari", "key": "ferrari"}, {"name": "Lamborghini", "key": "lamborghini"}, {"name": "Toyota", "key": "toyota"},
+                {"name": "North Face", "key": "north-face"}
+            ]},
+            {"name": "Home Appliances", "key": "home-appliances", "children": [
+                {"name": "Washing Machine", "key": "washing-machine"}, {"name": "Rice Cooker", "key": "rice-cooker"},
+                {"name": "Bags", "key": "bags"}, {"name": "Equipment", "key": "equipment"},
+                {"name": "Headphone", "key": "headphone"}, {"name": "Office", "key": "office"}
+            ]}
+        ]},
+        {"name": "Cameras & Accessories", "key": "cameras-accessories"},
+        {"name": "Headphones", "key": "headphones"},
+        {"name": "Home Appliances", "key": "home-appliances"},
+        {"name": "Video Games & Consoles", "key": "video-games-consoles"},
+        {"name": "Books & Audible", "key": "books-audible"},
+        {"name": "Appstore for Android", "key": "appstore-android"},
+        {"name": "Sports & Outdoors", "key": "sports-outdoors"},
+        {"name": "Health & Beauty", "key": "health-beauty"},
+        {"name": "Hot Deals", "key": "hot-deals", "menu": false},
+        {"name": "New Arrivals", "key": "new-arrivals", "menu": false},
+        {"name": "Top Rated", "key": "top-rated", "menu": false},
+        {"name": "Most Selling", "key": "most-selling", "menu": false}
+    ],
+    "products": [
+        {"name": "Apple Iphone 7 Plus 128Gb", "image": "1.jpg", "price": 250, "special": 240, "deal_days": 3, "ratings": [3, 3, 2], "categories": ["smartphones-tablets/mobiles-tablet/apple", "electronics", "hot-deals", "top-rated"]},
+        {"name": "iPhone 6s Plus Holster Case", "image": "18_1.jpg", "price": 470, "special": 300, "deal_days": 5, "ratings": [5, 5, 4], "new": true, "categories": ["smartphones-tablets/mobiles-tablet/apple", "hot-deals", "new-arrivals"]},
+        {"name": "Samsung Galaxy Lite 8GB Wifi", "image": "8.jpg", "price": 230, "ratings": [4, 3, 3], "categories": ["smartphones-tablets/mobiles-tablet/samsung", "computers"]},
+        {"name": "Apple Iphone 7 64Gb Rose Gold", "image": "1.jpg", "price": 199, "ratings": [4, 4], "categories": ["smartphones-tablets/mobiles-tablet/apple"]},
+        {"name": "Samsung Galaxy Tab A 10.1", "image": "8.jpg", "price": 279, "special": 259, "ratings": [4, 5], "categories": ["smartphones-tablets/mobiles-tablet/samsung", "laptops"]},
+        {"name": "LG G6 Smartphone 32GB", "image": "1.jpg", "price": 320, "ratings": [3, 4], "categories": ["smartphones-tablets/mobiles-tablet/lg"]},
+        {"name": "Sony Xperia XZ Premium", "image": "1.jpg", "price": 410, "special": 389, "ratings": [5, 4], "categories": ["smartphones-tablets/mobiles-tablet/sony", "most-selling"]},
+        {"name": "Nokia 8 Dual Sim 64GB", "image": "1.jpg", "price": 289, "ratings": [4], "new": true, "categories": ["smartphones-tablets/mobiles-tablet/nokia", "new-arrivals"]},
+        {"name": "Zenphone 4 Max Pro", "image": "8.jpg", "price": 180, "ratings": [3], "categories": ["smartphones-tablets/mobiles-tablet/zenphone"]},
+        {"name": "Leather Flip Case for iPhone 7", "image": "18_1.jpg", "price": 39, "special": 29, "deal_days": 8, "ratings": [5, 4], "categories": ["smartphones-tablets/mobiles-tablet/apple", "hot-deals"]},
+        {"name": "Chroma Expert Gaming Keypad", "image": "2_1.jpg", "price": 320, "special": 300, "ratings": [3, 3, 2], "categories": ["computers/keyboards", "smartphones-tablets/computer/keyboard", "most-selling"]},
+        {"name": "Logitech Z906 Surround Sound", "image": "3_2.jpg", "price": 450, "special": 440, "deal_days": 2, "ratings": [4, 4, 3], "categories": ["tv-audio", "electronics", "computers/speakers", "hot-deals", "most-selling"]},
+        {"name": "Mechanical RGB Keyboard K95", "image": "2_1.jpg", "price": 180, "ratings": [5, 4], "new": true, "categories": ["computers/keyboards", "smartphones-tablets/computer/keyboard", "new-arrivals"]},
+        {"name": "Wireless Office Keyboard Combo", "image": "2_1.jpg", "price": 59, "ratings": [4], "categories": ["computers/keyboards", "smartphones-tablets/computer/office"]},
+        {"name": "Gaming Keypad Mini Pro", "image": "2_1.jpg", "price": 25, "ratings": [4, 3], "categories": ["computers", "smartphones-tablets/computer/mouse"]},
+        {"name": "DDR4 16GB RAM Kit 3200MHz", "image": "2_1.jpg", "price": 89, "special": 79, "ratings": [5], "categories": ["computers/memory", "smartphones-tablets/computer/ram-chip"]},
+        {"name": "2.1 Desktop Speaker System", "image": "3_2.jpg", "price": 129, "ratings": [4, 4], "categories": ["computers/speakers", "smartphones-tablets/computer/accessories", "tv-audio"]},
+        {"name": "Samsung Galaxy Book 12 2-in-1", "image": "8.jpg", "price": 899, "special": 849, "ratings": [5, 5], "categories": ["laptops/2-in-1", "smartphones-tablets/laptop/samsung", "top-rated"]},
+        {"name": "Dell Latitude Tablet 7200", "image": "8.jpg", "price": 999, "ratings": [4], "categories": ["laptops/2-in-1", "smartphones-tablets/laptop/dell"]},
+        {"name": "Acer Switch Alpha 12", "image": "8.jpg", "price": 649, "special": 599, "deal_days": 12, "ratings": [4, 3], "categories": ["laptops/2-in-1", "smartphones-tablets/laptop/acer", "hot-deals"]},
+        {"name": "HP Pavilion x2 Detachable", "image": "8.jpg", "price": 549, "ratings": [3, 4], "new": true, "categories": ["laptops/2-in-1", "smartphones-tablets/laptop/hp", "new-arrivals"]},
+        {"name": "Sony Vaio Keyboard Cover", "image": "2_1.jpg", "price": 79, "ratings": [4], "categories": ["laptops/laptop-accessories", "smartphones-tablets/laptop/sony-vaio"]},
+        {"name": "Laptop Gaming Keypad Pro", "image": "2_1.jpg", "price": 149, "special": 129, "ratings": [5, 4], "categories": ["laptops/laptop-accessories", "smartphones-tablets/laptop/accessories"]},
+        {"name": "Camera Night Vision Facial", "image": "6_3.jpg", "price": 310, "special": 300, "deal_days": 4, "ratings": [4, 4, 4], "categories": ["cameras-accessories", "electronics", "hot-deals", "top-rated"]},
+        {"name": "Canon PowerShot SX0 Digital", "image": "17_1.jpg", "price": 260, "ratings": [4, 4, 4], "new": true, "categories": ["cameras-accessories", "new-arrivals"]},
+        {"name": "Digital Camera KINGEAR 2.7", "image": "16_1.jpg", "price": 453, "ratings": [4, 4, 4], "categories": ["cameras-accessories", "electronics", "most-selling"]},
+        {"name": "Digital Camera with Colors", "image": "15.jpg", "price": 450, "ratings": [4, 4, 3], "new": true, "categories": ["cameras-accessories", "new-arrivals"]},
+        {"name": "Digital Camera 28x Optical", "image": "9_1.jpg", "price": 250, "special": 220, "deal_days": 6, "ratings": [4, 4, 4], "categories": ["cameras-accessories", "electronics", "hot-deals"]},
+        {"name": "Security Camera Wi-Fi 1080p", "image": "6_3.jpg", "price": 89, "ratings": [4, 3], "categories": ["cameras-accessories", "home-appliances"]},
+        {"name": "Canon EOS Compact Kit", "image": "17_1.jpg", "price": 599, "special": 549, "ratings": [5, 5, 4], "categories": ["cameras-accessories", "top-rated"]},
+        {"name": "Instant Camera Mini 11", "image": "15.jpg", "price": 79, "ratings": [5], "new": true, "categories": ["cameras-accessories", "new-arrivals"]},
+        {"name": "Action Camera 4K Waterproof", "image": "16_1.jpg", "price": 199, "special": 169, "ratings": [4, 5], "categories": ["cameras-accessories", "sports-outdoors", "most-selling"]},
+        {"name": "Bluetooth Gaming Controller", "image": "14.jpg", "price": 250, "special": 220, "deal_days": 9, "ratings": [5, 4, 4], "categories": ["video-games-consoles", "electronics", "hot-deals", "top-rated"]},
+        {"name": "Wireless Pro Controller Black", "image": "14.jpg", "price": 69, "ratings": [4], "new": true, "categories": ["video-games-consoles", "new-arrivals"]},
+        {"name": "Console Charging Dock Dual", "image": "14.jpg", "price": 35, "ratings": [3, 4], "categories": ["video-games-consoles", "appstore-android"]},
+        {"name": "Gaming Controller Elite Series 2", "image": "14.jpg", "price": 179, "special": 159, "ratings": [5, 5], "categories": ["video-games-consoles", "most-selling"]},
+        {"name": "Home Theater Soundbar 5.1", "image": "3_2.jpg", "price": 380, "special": 349, "ratings": [4, 4], "categories": ["tv-audio", "electronics", "smartphones-tablets/tv-audio/lg"]},
+        {"name": "Bookshelf Speakers Pair", "image": "3_2.jpg", "price": 159, "ratings": [4], "categories": ["tv-audio", "headphones", "smartphones-tablets/tv-audio/sony"]},
+        {"name": "Beat Solo Wireless Speaker", "image": "3_2.jpg", "price": 199, "ratings": [5, 4], "new": true, "categories": ["tv-audio/headphone/beat-solo", "headphones", "new-arrivals"]},
+        {"name": "Sony Bass Party Speaker", "image": "3_2.jpg", "price": 299, "special": 279, "ratings": [4, 4], "categories": ["tv-audio/headphone/sony", "headphones", "most-selling"]},
+        {"name": "Samsung Smart TV Audio Hub", "image": "3_2.jpg", "price": 220, "ratings": [3], "categories": ["smartphones-tablets/tv-audio/samsung", "tv-audio/headphone/samsung", "headphones"]},
+        {"name": "Hitachi KC18 18Volt Cordless", "image": "13.jpg", "price": 316, "ratings": [5, 5, 4], "categories": ["home-appliances", "tv-audio/home-appliances/equipment", "top-rated"]},
+        {"name": "Cordless Drill Driver 12V", "image": "13.jpg", "price": 129, "special": 99, "deal_days": 15, "ratings": [4], "categories": ["home-appliances", "tv-audio/home-appliances/equipment", "hot-deals"]},
+        {"name": "Impact Driver Kit 20V Max", "image": "13.jpg", "price": 219, "ratings": [4, 5], "new": true, "categories": ["home-appliances", "tv-audio/home-appliances/equipment", "new-arrivals"]},
+        {"name": "E-Reader Paperwhite 8GB", "image": "8.jpg", "price": 129, "special": 109, "deal_days": 20, "ratings": [5, 4], "categories": ["books-audible", "hot-deals"]},
+        {"name": "Kids E-Reader Edition", "image": "8.jpg", "price": 109, "ratings": [4], "new": true, "categories": ["books-audible", "new-arrivals"]},
+        {"name": "Tablet Reading Case Classic", "image": "18_1.jpg", "price": 29, "ratings": [4], "categories": ["books-audible"]},
+        {"name": "Android Tablet 8 Inch Kids", "image": "8.jpg", "price": 99, "ratings": [4, 3], "categories": ["appstore-android", "books-audible"]}
+    ]
+}

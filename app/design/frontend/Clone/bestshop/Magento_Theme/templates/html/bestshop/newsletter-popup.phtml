@@ -1,0 +1,29 @@
+<?php
+/**
+ * BestShop clone — home page newsletter popup (behaviour in web/js/bestshop.js).
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$action = $block->getUrl('newsletter/subscriber/new', ['_secure' => $block->getRequest()->isSecure()]);
+?>
+<div class="bs-popup" id="bs-newsletter-popup" data-delay="1000" role="dialog" aria-modal="true" aria-labelledby="np-title" hidden>
+    <div class="bs-popup-overlay"></div>
+    <div class="bs-popup-box">
+        <button type="button" class="bs-popup-close" aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>"><i class="fa fa-times" aria-hidden="true"></i></button>
+        <div class="np-image">
+            <img src="<?= $escaper->escapeUrl($block->getViewFileUrl('images/demo/newsletter-popup.jpg')) ?>" alt="" width="396" height="396" loading="lazy">
+        </div>
+        <div class="np-content">
+            <p class="np-sub"><?= $escaper->escapeHtml(__('Daily Promotion')) ?></p>
+            <h3 id="np-title"><?= $escaper->escapeHtml(__('Sign up for newsletter')) ?></h3>
+            <form action="<?= $escaper->escapeUrl($action) ?>" method="post">
+                <label class="sr-only" for="np-email"><?= $escaper->escapeHtml(__('Email')) ?></label>
+                <input id="np-email" type="email" name="email" required placeholder="<?= $escaper->escapeHtmlAttr(__('Your email address')) ?>">
+                <?= $block->getBlockHtml('formkey') ?>
+                <button type="submit"><?= $escaper->escapeHtml(__('Subscribe')) ?></button>
+            </form>
+            <label class="np-dontshow"><input type="checkbox"> <?= $escaper->escapeHtml(__("Don't show this popup again")) ?></label>
+        </div>
+    </div>
+</div>

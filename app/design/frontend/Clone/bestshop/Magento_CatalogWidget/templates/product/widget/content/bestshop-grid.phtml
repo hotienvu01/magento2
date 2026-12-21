@@ -1,0 +1,84 @@
+<?php
+/**
+ * BestShop clone — product carousel for the "Catalog Products List" widget.
+ * Usage: {{widget type="Magento\CatalogWidget\Block\Product\ProductsList"
+ *          template="Magento_CatalogWidget::product/widget/content/bestshop-grid.phtml" ...}}
+ *
+ * @var \Magento\CatalogWidget\Block\Product\ProductsList $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+use Magento\Framework\App\Action\Action;
+
+$collection = $block->getProductCollection();
+if (!$collection || !$collection->getSize()) {
+    return;
+}
+$imageId = 'category_page_grid';
+$wishlistHelper = $this->helper(\Magento\Wishlist\Helper\Data::class);
+$compareHelper = $this->helper(\Magento\Catalog\Helper\Product\Compare::class);
+$carousel = ['items' => [1, 2, 3, 4, 5], 'margin' => 30, 'nav' => true];
+?>
+<div class="bs-carousel products-carousel" data-carousel="<?= $escaper->escapeHtmlAttr(json_encode($carousel)) ?>">
+    <div class="bs-viewport">
+        <div class="bs-track">
+            <?php foreach ($collection->getItems() as $item): ?>
+                <?php
+                $url = $block->getProductUrl($item);
+                $name = (string)$item->getName();
+                $regular = (float)$item->getPriceInfo()->getPrice('regular_price')->getAmount()->getValue();
+                $final = (float)$item->getPriceInfo()->getPrice('final_price')->getAmount()->getValue();
+                $discount = ($regular > 0 && $final < $regular) ? (int)round(($regular - $final) * 100 / $regular) : 0;
+                ?>
+                <div class="bs-slide">
+                    <div class="product-card">
+                        <div class="box-image">
+                            <a class="product-photo" href="<?= $escaper->escapeUrl($url) ?>" tabindex="-1">
+                                <img src="<?= $escaper->escapeUrl($block->getImage($item, $imageId)->getImageUrl()) ?>"
+                                     alt="<?= $escaper->escapeHtmlAttr($name) ?>" width="300" height="300" loading="lazy">
+                            </a>
+                            <?php if ($discount > 0): ?>
+                                <span class="label-sale">-<?= (int)$discount ?>%</span>
+                            <?php endif; ?>
+                            <div class="button-action">
+                                <?php if ($wishlistHelper->isAllow()): ?>
+                                    <a href="#" class="btn-action towishlist" title="<?= $escaper->escapeHtmlAttr(__('Add to Wish List')) ?>"
+                                       data-post='<?= /* @noEscape */ $block->getAddToWishlistParams($item) ?>' data-action="add-to-wishlist" role="button">
+                                        <i class="fa fa-heart" aria-hidden="true"></i><span><?= $escaper->escapeHtml(__('Add to Wish List')) ?></span>
+                                    </a>
+                                <?php endif; ?>
+                                <a href="#" class="btn-action tocompare" title="<?= $escaper->escapeHtmlAttr(__('Add to Compare')) ?>"
+                                   data-post='<?= /* @noEscape */ $compareHelper->getPostDataParams($item) ?>' role="button">
+                                    <i class="fa fa-random" aria-hidden="true"></i><span><?= $escaper->escapeHtml(__('Add to Compare')) ?></span>
+                                </a>
+                                <a href="<?= $escaper->escapeUrl($url) ?>" class="btn-action quickview" title="<?= $escaper->escapeHtmlAttr(__('Quick View')) ?>">
+                                    <i class="fa fa-search" aria-hidden="true"></i><span><?= $escaper->escapeHtml(__('Quick View')) ?></span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="box-info">
+                            <?= $block->getReviewsSummaryHtml($item, \Magento\Catalog\Block\Product\ReviewRendererInterface::SHORT_VIEW, true) ?>
+                            <h3 class="product-name"><a href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml($name) ?></a></h3>
+                            <?= $block->getProductPriceHtml($item, 'widget-new-grid') ?>
+                            <?php if ($item->isSaleable()): ?>
+                                <?php $postParams = $block->getAddToCartPostParams($item); ?>
+                                <form data-role="tocart-form" data-product-sku="<?= $escaper->escapeHtmlAttr($item->getSku()) ?>"
+                                      action="<?= $escaper->escapeUrl($postParams['action']) ?>" method="post">
+                                    <input type="hidden" name="product" value="<?= (int)$postParams['data']['product'] ?>">
+                                    <input type="hidden" name="<?= /* @noEscape */ Action::PARAM_NAME_URL_ENCODED ?>"
+                                           value="<?= /* @noEscape */ $postParams['data'][Action::PARAM_NAME_URL_ENCODED] ?>">
+                                    <?= $block->getBlockHtml('formkey') ?>
+                                    <button type="submit" class="btn-cart action tocart"><?= $escaper->escapeHtml(__('Add to Cart')) ?></button>
+                                </form>
+                            <?php else: ?>
+                                <span class="btn-cart is-disabled"><?= $escaper->escapeHtml(__('Out of stock')) ?></span>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</div>
+<script type="text/x-magento-init">
+    {"[data-role=tocart-form]": {"catalogAddToCart": {}}, "*": {"js/bestshop": {}}}
+</script>

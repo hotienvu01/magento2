@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<!--
+    BestShop clone — global layout.
+    Replaces Magento/blank's header and footer with the BestShop markup while
+    re-using the native logo, minicart and language switcher blocks.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <attribute name="class" value="bs-theme"/>
+
+        <!-- Logo: use the theme's PNG -->
+        <referenceBlock name="logo">
+            <arguments>
+                <argument name="logo_file" xsi:type="string">images/logo.png</argument>
+                <argument name="logo_width" xsi:type="number">214</argument>
+                <argument name="logo_height" xsi:type="number">44</argument>
+                <argument name="logo_alt" xsi:type="string">BestShop - Shop all you want</argument>
+            </arguments>
+        </referenceBlock>
+
+        <!-- Header -->
+        <referenceContainer name="header.container">
+            <block class="Magento\Framework\View\Element\Template" name="bestshop.header"
+                   template="Magento_Theme::html/bestshop/header.phtml" before="-">
+                <arguments>
+                    <argument name="navigation" xsi:type="object">Clone\Bestshop\ViewModel\Navigation</argument>
+                    <argument name="is_home" xsi:type="boolean">false</argument>
+                </arguments>
+                <block class="Magento\Cms\Block\Block" name="bestshop.mainmenu" as="main_menu">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">bestshop-main-menu</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Cms\Block\Block" name="bestshop.verticalmenu.fallback" as="vertical_menu_fallback">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">bestshop-vertical-menu</argument>
+                    </arguments>
+                </block>
+            </block>
+        </referenceContainer>
+        <move element="logo" destination="bestshop.header" as="logo"/>
+        <move element="minicart" destination="bestshop.header" as="minicart"/>
+        <move element="store_language" destination="bestshop.header" as="language"/>
+
+        <!-- Blank's own header pieces are replaced by bestshop.header -->
+        <referenceBlock name="top.search" remove="true"/>
+        <referenceBlock name="navigation.sections" remove="true"/>
+        <referenceBlock name="skip_to_content" remove="true"/>
+        <referenceBlock name="header.links" remove="true"/>
+        <referenceBlock name="header" remove="true"/>
+
+        <!-- Footer -->
+        <referenceContainer name="footer" remove="true"/>
+        <referenceBlock name="copyright" remove="true"/>
+        <referenceContainer name="footer-container">
+            <block class="Magento\Theme\Block\Html\Footer" name="bestshop.footer"
+                   template="Magento_Theme::html/bestshop/footer.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

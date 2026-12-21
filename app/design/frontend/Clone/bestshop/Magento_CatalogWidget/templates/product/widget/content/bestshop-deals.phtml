@@ -1,0 +1,53 @@
+<?php
+/**
+ * BestShop clone — "Deals Of The Day" slider for the "Catalog Products List" widget.
+ * The countdown runs to the product's special_to_date when set, otherwise to the end of the day.
+ *
+ * @var \Magento\CatalogWidget\Block\Product\ProductsList $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$collection = $block->getProductCollection();
+if (!$collection || !$collection->getSize()) {
+    return;
+}
+$imageId = 'category_page_grid';
+$carousel = ['items' => [1], 'margin' => 30, 'nav' => true, 'navContainer' => '.deals-nav'];
+?>
+<div class="bs-carousel" data-carousel="<?= $escaper->escapeHtmlAttr(json_encode($carousel)) ?>">
+    <div class="bs-viewport">
+        <div class="bs-track">
+            <?php foreach ($collection->getItems() as $item): ?>
+                <?php
+                $url = $block->getProductUrl($item);
+                $name = (string)$item->getName();
+                $regular = (float)$item->getPriceInfo()->getPrice('regular_price')->getAmount()->getValue();
+                $final = (float)$item->getPriceInfo()->getPrice('final_price')->getAmount()->getValue();
+                $discount = ($regular > 0 && $final < $regular) ? (int)round(($regular - $final) * 100 / $regular) : 0;
+                $end = (string)$item->getData('special_to_date');
+                $end = $end !== '' ? date('Y-m-d', strtotime($end)) . 'T23:59:59' : 'eod';
+                ?>
+                <div class="bs-slide">
+                    <div class="deal-item">
+                        <div class="box-image">
+                            <a class="product-photo" href="<?= $escaper->escapeUrl($url) ?>">
+                                <img src="<?= $escaper->escapeUrl($block->getImage($item, $imageId)->getImageUrl()) ?>"
+                                     alt="<?= $escaper->escapeHtmlAttr($name) ?>" width="300" height="300" loading="lazy">
+                            </a>
+                            <?php if ($discount > 0): ?>
+                                <span class="label-sale">-<?= (int)$discount ?>%</span>
+                            <?php endif; ?>
+                        </div>
+                        <h3 class="product-name"><a href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml($name) ?></a></h3>
+                        <?= $block->getProductPriceHtml($item, 'widget-new-grid') ?>
+                        <div class="deals-countdown" data-countdown="<?= $escaper->escapeHtmlAttr($end) ?>">
+                            <div class="cd-item"><span class="cd-num cd-days">0</span><span class="cd-label"><?= $escaper->escapeHtml(__('Days')) ?></span></div><span class="cd-sep">:</span>
+                            <div class="cd-item"><span class="cd-num cd-hours">00</span><span class="cd-label"><?= $escaper->escapeHtml(__('Hours')) ?></span></div><span class="cd-sep">:</span>
+                            <div class="cd-item"><span class="cd-num cd-mins">00</span><span class="cd-label"><?= $escaper->escapeHtml(__('Mins')) ?></span></div><span class="cd-sep">:</span>
+                            <div class="cd-item"><span class="cd-num cd-secs">00</span><span class="cd-label"><?= $escaper->escapeHtml(__('Secs')) ?></span></div>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</div>
